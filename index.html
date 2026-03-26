@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Tecidos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+<div class="sidebar">
+<h2>📦 Tecidos</h2>
+<button onclick="view('home')">🏠 Início</button>
+<button onclick="view('dashboardSimples')">Dashboard</button>
+<button onclick="view('dashboardAvancado')">Análise</button>
+<button onclick="view('cadastro')">Cadastro</button>
+<button onclick="view('scanner')">Scanner</button>
+</div>
+
+<main>
+
+<!-- HOME -->
+<section id="home">
+<div class="home">
+<h1>📦 Sistema de Tecidos</h1>
+<p>Selecione uma opção</p>
+
+<div class="home-buttons">
+<button onclick="view('dashboardSimples')">📊 Dashboard</button>
+<button onclick="view('dashboardAvancado')">📈 Análise</button>
+<button onclick="view('cadastro')">➕ Cadastro</button>
+<button onclick="view('scanner')">📱 Scanner</button>
+</div>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboardSimples" class="hidden">
+<button class="voltar" onclick="view('home')">⬅ Voltar</button>
+
+<div class="cards">
+<div class="card">Total <b id="total"></b></div>
+<div class="card">Metros <b id="metros"></b></div>
+</div>
+
+<div class="box">
+<input id="busca" placeholder="Buscar..." oninput="buscar()">
+
+<table>
+<thead>
+<tr>
+<th>Lote</th><th>Fornecedor</th><th>Cor</th><th>Qtd</th><th>Origem</th><th>Data</th><th>Ações</th>
+</tr>
+</thead>
+<tbody id="tabela"></tbody>
+</table>
+</div>
+</section>
+
+<!-- DASHBOARD AVANÇADO -->
+<section id="dashboardAvancado" class="hidden">
+<button class="voltar" onclick="view('home')">⬅ Voltar</button>
+
+<div class="cards">
+<div class="card">Tempo Médio <b id="tempo"></b></div>
+</div>
+
+<div class="box">
+<canvas id="graficoCores"></canvas>
+</div>
+
+<div class="box">
+<canvas id="graficoTempo"></canvas>
+</div>
+</section>
+
+<!-- CADASTRO -->
+<section id="cadastro" class="hidden">
+<button class="voltar" onclick="view('home')">⬅ Voltar</button>
+
+<div class="box">
+<h3>Novo Registro</h3>
+
+<input id="fornecedor" placeholder="Fornecedor">
+<input id="cor" placeholder="Cor">
+<input id="qtd" type="number" placeholder="Quantidade">
+<input id="origem" placeholder="Origem">
+<input id="lote" placeholder="Lote">
+
+<button onclick="add()">Salvar</button>
+<button onclick="imprimir()">🖨️ Imprimir</button>
+
+<div class="codigo">
+<canvas id="code"></canvas>
+</div>
+</div>
+</section>
+
+<!-- SCANNER -->
+<section id="scanner" class="hidden">
+<button class="voltar" onclick="view('home')">⬅ Voltar</button>
+
+<div class="box">
+<div id="reader"></div>
+</div>
+</section>
+
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bwip-js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
